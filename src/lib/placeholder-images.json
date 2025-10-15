@@ -1,3 +1,7 @@
 {
-  "placeholderImages": []
-}
+  "placeholderImages": [
+    {
+      "id": "hero-background",
+      "description": "Abstract background with blue and orange geometric shapes",
+      "imageUrl": "https://picsum.photos/seed/anonvote1/1200/400",
+      "imageHint": "abstract
