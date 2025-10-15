@@ -55,4 +55,10 @@ export function ElectionCard({ election }: ElectionCardProps) {
         <Button asChild className="w-full">
           <Link href={`/elections/${election.id}`}>
             {election.status === 'active' ? 'Go to Vote' : 'View Results'}
-            <ArrowRight className="ml-2 h-4 w-
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
+        </Button>
+      </CardFooter>
+    </Card>
+  )
+}

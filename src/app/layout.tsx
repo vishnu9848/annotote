@@ -34,3 +34,8 @@ export default function RootLayout({
             </div>
           </div>
           <Toaster />
+        </SidebarProvider>
+      </body>
+    </html>
+  )
+}

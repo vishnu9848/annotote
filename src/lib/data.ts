@@ -102,4 +102,5 @@ const revocationLogs: RevocationLog[] = [
 export const getElections = (): Election[] => elections
 export const getElectionById = (id: string): Election | undefined =>
   elections.find((e) => e.id === id)
-export const getDashboardStats = ():
+export const getDashboardStats = (): DashboardStats => dashboardStats
+export const getRevocationLogs = (): RevocationLog[] => revocationLogs

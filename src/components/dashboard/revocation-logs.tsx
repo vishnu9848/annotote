@@ -56,4 +56,7 @@ export function RevocationLogs() {
             </TableBody>
           </Table>
         </ScrollArea>
-      </
+      </CardContent>
+    </Card>
+  )
+}

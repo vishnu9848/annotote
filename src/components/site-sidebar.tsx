@@ -58,4 +58,8 @@ export function SiteSidebar({ isMobile = false }: { isMobile?: boolean }) {
   )
 
   if (isMobile) {
-    return <div className="flex h-full flex
+    return <div className="flex h-full flex-col">{sidebarContent}</div>
+  }
+
+  return <Sidebar>{sidebarContent}</Sidebar>
+}

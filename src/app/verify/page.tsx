@@ -86,4 +86,13 @@ export default function VerifyPage() {
                   <AlertTitle>Verification Failed</AlertTitle>
                   <AlertDescription>
                     Could not find a vote with the provided ID. Please check the ID and try again.
-                  </Aler
+                  </AlertDescription>
+                </Alert>
+              )}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  )
+}

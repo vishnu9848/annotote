@@ -58,3 +58,8 @@ export function ElectionsChart() {
             />
             <Bar dataKey="votes" fill="var(--color-votes)" radius={8} />
           </BarChart>
+        </ChartContainer>
+      </CardContent>
+    </Card>
+  )
+}

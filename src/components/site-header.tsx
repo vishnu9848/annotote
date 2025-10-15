@@ -1,4 +1,3 @@
-import { SidebarTrigger } from '@/components/ui/sidebar'
 import { Button } from './ui/button'
 import { Sheet, SheetContent, SheetTrigger } from './ui/sheet'
 import { SiteSidebar } from './site-sidebar'
@@ -21,4 +20,8 @@ export function SiteHeader() {
         </Sheet>
       </div>
       <div className="flex items-center gap-4">
-        {/* Placeholder for future header items like user menu
+        {/* Placeholder for future header items like user menu */}
+      </div>
+    </header>
+  )
+}
