@@ -1,38 +1,88 @@
-import { ElectionCard } from '@/components/voting/election-card'
-import { getElections } from '@/lib/data'
-import { FileText } from 'lucide-react'
+'use client'
 
-export default function Home() {
-  const elections = getElections()
+import { Button } from '@/components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { ShieldCheck } from 'lucide-react'
 
+export default function LoginPage() {
   return (
-    <div className="container mx-auto">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          Active Elections
-        </h1>
-        <p className="mt-2 text-lg text-muted-foreground">
-          Cast your vote securely and anonymously. Your voice matters.
-        </p>
-      </div>
-
-      {elections.length > 0 ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {elections.map((election) => (
-            <ElectionCard key={election.id} election={election} />
-          ))}
-        </div>
-      ) : (
-        <div className="flex flex-col items-center justify-center rounded-lg border border-dashed p-12 text-center">
-          <FileText className="mx-auto h-12 w-12 text-muted-foreground" />
-          <h3 className="mt-4 text-lg font-semibold text-foreground">
-            No Elections Found
-          </h3>
-          <p className="mt-2 text-sm text-muted-foreground">
-            There are currently no active elections. Please check back later.
+    <div className="container mx-auto flex h-full items-center justify-center">
+      <div className="w-full max-w-md">
+        <div className="mb-8 text-center">
+          <ShieldCheck className="mx-auto h-12 w-12 text-primary" />
+          <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            Welcome to AnonVote
+          </h1>
+          <p className="mt-2 text-lg text-muted-foreground">
+            Secure and Anonymous Voting Platform
           </p>
         </div>
-      )}
+        <Tabs defaultValue="voter" className="w-full">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="voter">Voter Login</TabsTrigger>
+            <TabsTrigger value="admin">Admin Login</TabsTrigger>
+          </TabsList>
+          <TabsContent value="voter">
+            <Card>
+              <CardHeader>
+                <CardTitle>Voter Sign In</CardTitle>
+                <CardDescription>
+                  Enter your credentials to cast your vote.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="voter-id">Voter ID</Label>
+                  <Input id="voter-id" placeholder="Your unique voter ID" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="voter-password">Password</Label>
+                  <Input id="voter-password" type="password" />
+                </div>
+                <Button type="submit" className="w-full">
+                  Sign In as Voter
+                </Button>
+              </CardContent>
+            </Card>
+          </TabsContent>
+          <TabsContent value="admin">
+            <Card>
+              <CardHeader>
+                <CardTitle>Administrator Sign In</CardTitle>
+                <CardDescription>
+                  Access the admin dashboard to manage elections.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="admin-email">Email</Label>
+                  <Input
+                    id="admin-email"
+                    type="email"
+                    placeholder="admin@example.com"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="admin-password">Password</Label>
+                  <Input id="admin-password" type="password" />
+                </div>
+                <Button type="submit" className="w-full">
+                  Sign In as Admin
+                </Button>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
     </div>
   )
 }
