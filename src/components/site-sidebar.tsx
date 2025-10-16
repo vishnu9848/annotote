@@ -10,7 +10,7 @@ import {
   SidebarFooter,
 } from '@/components/ui/sidebar'
 import { useActivePath } from '@/hooks/use-active-path'
-import { Home, Users, Settings, Vote, FileText, BarChart2, LogOut } from 'lucide-react'
+import { Home, Users, Vote, BarChart2, LogOut } from 'lucide-react'
 import { Button } from './ui/button'
 
 export function SiteSidebar() {
@@ -24,7 +24,7 @@ export function SiteSidebar() {
       <SidebarContent>
         <SidebarMenu>
           <SidebarMenuItem>
-            <Link href="/admin/dashboard" legacyBehavior passHref>
+            <Link href="/admin/dashboard">
               <SidebarMenuButton
                 isActive={checkActivePath('/admin/dashboard')}
                 icon={<Home />}
@@ -34,7 +34,7 @@ export function SiteSidebar() {
             </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <Link href="/admin/conduct-election" legacyBehavior passHref>
+            <Link href="/admin/conduct-election">
               <SidebarMenuButton
                 isActive={checkActivePath('/admin/conduct-election')}
                 icon={<Vote />}
@@ -44,7 +44,7 @@ export function SiteSidebar() {
             </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <Link href="/admin/candidate-details" legacyBehavior passHref>
+            <Link href="/admin/candidate-details">
               <SidebarMenuButton
                 isActive={checkActivePath('/admin/candidate-details')}
                 icon={<Users />}
@@ -54,7 +54,7 @@ export function SiteSidebar() {
             </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <Link href="/admin/voting-results" legacyBehavior passHref>
+            <Link href="/admin/voting-results">
               <SidebarMenuButton
                 isActive={checkActivePath('/admin/voting-results')}
                 icon={<BarChart2 />}
@@ -66,7 +66,7 @@ export function SiteSidebar() {
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>
-        <Link href="/" legacyBehavior passHref>
+        <Link href="/">
           <Button variant="ghost">
             <LogOut className="mr-2 h-4 w-4" />
             Logout
