@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ShieldCheck } from 'lucide-react'
+import Link from 'next/link'
 
 export default function LoginPage() {
   return (
@@ -75,9 +76,11 @@ export default function LoginPage() {
                   <Label htmlFor="admin-password">Password</Label>
                   <Input id="admin-password" type="password" />
                 </div>
-                <Button type="submit" className="w-full">
-                  Sign In as Admin
-                </Button>
+                <Link href="/admin/dashboard" className="w-full">
+                  <Button type="submit" className="w-full">
+                    Sign In as Admin
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
           </TabsContent>

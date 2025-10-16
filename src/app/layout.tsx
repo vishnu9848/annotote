@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import { Toaster } from '@/components/ui/toaster'
+import { SidebarProvider } from '@/components/ui/sidebar'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
@@ -20,7 +21,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} h-full`} suppressHydrationWarning>
       <body className="h-full bg-background font-body antialiased">
-        <main className="flex h-full flex-1 flex-col">{children}</main>
+        <SidebarProvider>
+          <main className="flex h-full flex-1 flex-col">{children}</main>
+        </SidebarProvider>
         <Toaster />
       </body>
     </html>
