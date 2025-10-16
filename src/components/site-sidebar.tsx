@@ -9,7 +9,7 @@ import {
   SidebarMenuButton,
   SidebarFooter,
 } from '@/components/ui/sidebar'
-import { ShieldCheck, Home, LayoutDashboard, Fingerprint, User } from 'lucide-react'
+import { ShieldCheck, Home, LayoutDashboard, Fingerprint, User, LogIn } from 'lucide-react'
 import { useActivePath } from '@/hooks/use-active-path'
 
 const navItems = [
@@ -17,6 +17,7 @@ const navItems = [
   { href: '/dashboard', label: 'Admin Dashboard', icon: LayoutDashboard },
   { href: '/voter-dashboard', label: 'Voter Dashboard', icon: User },
   { href: '/verify', label: 'Verify Vote', icon: Fingerprint },
+  { href: '/login', label: 'Login', icon: LogIn },
 ]
 
 export function SiteSidebar({ isMobile = false }: { isMobile?: boolean }) {
