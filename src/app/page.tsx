@@ -49,9 +49,11 @@ export default function LoginPage() {
                   <Label htmlFor="voter-password">Password</Label>
                   <Input id="voter-password" type="password" />
                 </div>
-                <Button type="submit" className="w-full">
-                  Sign In as Voter
-                </Button>
+                <Link href="/voter/dashboard" className="w-full">
+                  <Button type="submit" className="w-full">
+                    Sign In as Voter
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
           </TabsContent>
