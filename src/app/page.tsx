@@ -58,6 +58,8 @@ export default function LoginPage() {
     const voter = voters.find((v) => v.voterId === voterId)
 
     if (voter && voter.password === voterPassword) {
+      // Simulate login session
+      localStorage.setItem('voterId', voter.voterId)
       router.push('/voter/dashboard')
     } else {
       toast({
@@ -113,7 +115,7 @@ export default function LoginPage() {
       return
     }
 
-    if (voters.find((v) => v.voterId === newVoterId)) {
+    if (db.getVoters().find((v) => v.voterId === newVoterId)) {
       toast({
         variant: 'destructive',
         title: 'Registration Failed',
@@ -159,7 +161,7 @@ export default function LoginPage() {
       return
     }
 
-    if (admins.find((a) => a.email === newAdminEmail)) {
+    if (db.getAdmins().find((a) => a.email === newAdminEmail)) {
       toast({
         variant: 'destructive',
         title: 'Registration Failed',
