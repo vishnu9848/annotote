@@ -16,17 +16,19 @@ import { ShieldCheck } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
+// In-memory user stores
+const registeredVoters = [
+  { voterId: 'voter', password: 'password', email: 'voter@example.com' },
+]
+const registeredAdmins = [{ email: 'admin@example.com', password: 'password' }]
+
 export default function LoginPage() {
   const router = useRouter()
   const { toast } = useToast()
+  const [activeTab, setActiveTab] = useState('voter')
 
-  // State to store users in memory
-  const [registeredVoters, setRegisteredVoters] = useState([
-    { voterId: 'voter', password: 'password', email: 'voter@example.com' },
-  ])
-  const [registeredAdmins, setRegisteredAdmins] = useState([
-    { email: 'admin@example.com', password: 'password' },
-  ])
+  const [voters, setVoters] = useState(registeredVoters)
+  const [admins, setAdmins] = useState(registeredAdmins)
 
   // Login States
   const [voterId, setVoterId] = useState('')
@@ -57,7 +59,7 @@ export default function LoginPage() {
       return
     }
 
-    const voter = registeredVoters.find((v) => v.voterId === voterId)
+    const voter = voters.find((v) => v.voterId === voterId)
 
     if (voter && voter.password === voterPassword) {
       router.push('/voter/dashboard')
@@ -79,7 +81,7 @@ export default function LoginPage() {
       })
       return
     }
-    const admin = registeredAdmins.find((a) => a.email === adminEmail)
+    const admin = admins.find((a) => a.email === adminEmail)
 
     if (admin && admin.password === adminPassword) {
       router.push('/admin/dashboard')
@@ -115,7 +117,7 @@ export default function LoginPage() {
       return
     }
 
-    if (registeredVoters.find((v) => v.voterId === newVoterId)) {
+    if (voters.find((v) => v.voterId === newVoterId)) {
       toast({
         variant: 'destructive',
         title: 'Registration Failed',
@@ -125,14 +127,12 @@ export default function LoginPage() {
     }
 
     // Add new user to our in-memory list
-    setRegisteredVoters((prev) => [
-      ...prev,
-      {
-        voterId: newVoterId,
-        password: newVoterPassword,
-        email: newVoterEmail,
-      },
-    ])
+    const newVoter = {
+      voterId: newVoterId,
+      password: newVoterPassword,
+      email: newVoterEmail,
+    }
+    setVoters([...voters, newVoter])
 
     toast({
       title: 'Registration Successful',
@@ -164,7 +164,7 @@ export default function LoginPage() {
       return
     }
 
-    if (registeredAdmins.find((a) => a.email === newAdminEmail)) {
+    if (admins.find((a) => a.email === newAdminEmail)) {
       toast({
         variant: 'destructive',
         title: 'Registration Failed',
@@ -174,10 +174,8 @@ export default function LoginPage() {
     }
 
     // Add new admin to our in-memory list
-    setRegisteredAdmins((prev) => [
-      ...prev,
-      { email: newAdminEmail, password: newAdminPassword },
-    ])
+    const newAdmin = { email: newAdminEmail, password: newAdminPassword }
+    setAdmins([...admins, newAdmin])
 
     toast({
       title: 'Admin Registration Successful',
@@ -202,7 +200,12 @@ export default function LoginPage() {
             Secure and Anonymous Voting Platform
           </p>
         </div>
-        <Tabs defaultValue="voter" className="w-full">
+        <Tabs
+          defaultValue="voter"
+          className="w-full"
+          value={activeTab}
+          onValueChange={setActiveTab}
+        >
           <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="voter">Voter</TabsTrigger>
             <TabsTrigger value="admin">Admin</TabsTrigger>
