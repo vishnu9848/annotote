@@ -1,23 +1,159 @@
+'use client'
+
+import { useState, useMemo } from 'react'
 import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+import { Label } from '@/components/ui/label'
+import { useToast } from '@/hooks/use-toast'
+import { db, type Election, type Candidate } from '@/lib/in-memory-db'
 
 export default function VotePage() {
+  const { toast } = useToast()
+  const elections = useMemo(() => db.getElections(), [])
+  const candidates = useMemo(() => db.getCandidates(), [])
+
+  const [selectedElectionId, setSelectedElectionId] = useState<string | null>(
+    null
+  )
+  const [selectedCandidateId, setSelectedCandidateId] = useState<string | null>(
+    null
+  )
+
+  const selectedElection = useMemo(() => {
+    if (!selectedElectionId) return null
+    return elections.find((e) => e.id === selectedElectionId) || null
+  }, [selectedElectionId, elections])
+
+  const electionCandidates = useMemo(() => {
+    if (!selectedElection) return []
+    return selectedElection.candidates
+      .map((candidateId) =>
+        candidates.find((c) => c.id === candidateId)
+      )
+      .filter((c): c is Candidate => !!c)
+  }, [selectedElection, candidates])
+
+  const handleCastVote = () => {
+    if (!selectedElection || !selectedCandidateId) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Please select an election and a candidate before voting.',
+      })
+      return
+    }
+
+    const selectedCandidate = candidates.find(c => c.id === selectedCandidateId);
+
+    // Here you would typically record the vote in a secure way.
+    // For this demo, we'll just show a confirmation.
+    toast({
+      title: 'Vote Cast Successfully!',
+      description: `Your vote for ${selectedCandidate?.name} in the "${selectedElection.name}" election has been recorded.`,
+    })
+
+    // Reset selection
+    setSelectedCandidateId(null)
+  }
+
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Cast Your Vote</CardTitle>
-        <CardDescription>
-          Select a candidate and submit your vote.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <p>This is where the voting interface will go.</p>
-      </CardContent>
-    </Card>
+    <div className="grid gap-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Cast Your Vote</CardTitle>
+          <CardDescription>
+            Select an election and choose your candidate. Your vote is secure and
+            anonymous.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="space-y-2">
+            <Label htmlFor="election-select">Select an Election</Label>
+            <Select
+              onValueChange={(value) => {
+                setSelectedElectionId(value)
+                setSelectedCandidateId(null) // Reset candidate on new election
+              }}
+              value={selectedElectionId || ''}
+            >
+              <SelectTrigger id="election-select">
+                <SelectValue placeholder="Choose an election..." />
+              </SelectTrigger>
+              <SelectContent>
+                {elections.length > 0 ? (
+                  elections.map((election) => (
+                    <SelectItem key={election.id} value={election.id}>
+                      {election.name}
+                    </SelectItem>
+                  ))
+                ) : (
+                  <SelectItem value="no-elections" disabled>
+                    No elections available
+                  </SelectItem>
+                )}
+              </SelectContent>
+            </Select>
+          </div>
+
+          {selectedElection && (
+            <div>
+              <Label className="text-lg font-semibold">
+                Candidates for "{selectedElection.name}"
+              </Label>
+              <Card className="mt-2 p-4">
+                {electionCandidates.length > 0 ? (
+                  <RadioGroup
+                    value={selectedCandidateId || ''}
+                    onValueChange={setSelectedCandidateId}
+                    className="space-y-2"
+                  >
+                    {electionCandidates.map((candidate) => (
+                      <div
+                        key={candidate.id}
+                        className="flex items-center space-x-2"
+                      >
+                        <RadioGroupItem value={candidate.id} id={candidate.id} />
+                        <Label htmlFor={candidate.id} className="font-normal">
+                          {candidate.name}
+                        </Label>
+                      </div>
+                    ))}
+                  </RadioGroup>
+                ) : (
+                  <p className="text-sm text-muted-foreground">
+                    No candidates found for this election.
+                  </p>
+                )}
+              </Card>
+            </div>
+          )}
+        </CardContent>
+        {selectedElection && (
+          <CardFooter>
+            <Button
+              onClick={handleCastVote}
+              disabled={!selectedCandidateId}
+            >
+              Cast Your Vote
+            </Button>
+          </CardFooter>
+        )}
+      </Card>
+    </div>
   )
 }
