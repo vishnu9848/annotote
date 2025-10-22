@@ -12,9 +12,42 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ShieldCheck } from 'lucide-react'
-import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
+import { useToast } from '@/hooks/use-toast'
 
 export default function LoginPage() {
+  const router = useRouter()
+  const { toast } = useToast()
+  const [voterId, setVoterId] = useState('')
+  const [voterPassword, setVoterPassword] = useState('')
+  const [adminEmail, setAdminEmail] = useState('')
+  const [adminPassword, setAdminPassword] = useState('')
+
+  const handleVoterLogin = () => {
+    if (voterId && voterPassword) {
+      router.push('/voter/dashboard')
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'Login Failed',
+        description: 'Please enter your Voter ID and Password.',
+      })
+    }
+  }
+
+  const handleAdminLogin = () => {
+    if (adminEmail && adminPassword) {
+      router.push('/admin/dashboard')
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'Login Failed',
+        description: 'Please enter your Email and Password.',
+      })
+    }
+  }
+
   return (
     <div className="container mx-auto flex h-full items-center justify-center">
       <div className="w-full max-w-md">
@@ -43,17 +76,29 @@ export default function LoginPage() {
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="voter-id">Voter ID</Label>
-                  <Input id="voter-id" placeholder="Your unique voter ID" />
+                  <Input
+                    id="voter-id"
+                    placeholder="Your unique voter ID"
+                    value={voterId}
+                    onChange={(e) => setVoterId(e.target.value)}
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="voter-password">Password</Label>
-                  <Input id="voter-password" type="password" />
+                  <Input
+                    id="voter-password"
+                    type="password"
+                    value={voterPassword}
+                    onChange={(e) => setVoterPassword(e.target.value)}
+                  />
                 </div>
-                <Link href="/voter/dashboard" className="w-full">
-                  <Button type="submit" className="w-full">
-                    Sign In as Voter
-                  </Button>
-                </Link>
+                <Button
+                  type="submit"
+                  className="w-full"
+                  onClick={handleVoterLogin}
+                >
+                  Sign In as Voter
+                </Button>
               </CardContent>
             </Card>
           </TabsContent>
@@ -72,17 +117,26 @@ export default function LoginPage() {
                     id="admin-email"
                     type="email"
                     placeholder="admin@example.com"
+                    value={adminEmail}
+                    onChange={(e) => setAdminEmail(e.target.value)}
                   />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="admin-password">Password</Label>
-                  <Input id="admin-password" type="password" />
+                  <Input
+                    id="admin-password"
+                    type="password"
+                    value={adminPassword}
+                    onChange={(e) => setAdminPassword(e.target.value)}
+                  />
                 </div>
-                <Link href="/admin/dashboard" className="w-full">
-                  <Button type="submit" className="w-full">
-                    Sign In as Admin
-                  </Button>
-                </Link>
+                <Button
+                  type="submit"
+                  className="w-full"
+                  onClick={handleAdminLogin}
+                >
+                  Sign In as Admin
+                </Button>
               </CardContent>
             </Card>
           </TabsContent>
