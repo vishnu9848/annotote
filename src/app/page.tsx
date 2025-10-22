@@ -16,19 +16,19 @@ import { ShieldCheck } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
-// In-memory user stores
-const registeredVoters = [
+// In-memory user stores - initial data
+const initialVoters = [
   { voterId: 'voter', password: 'password', email: 'voter@example.com' },
 ]
-const registeredAdmins = [{ email: 'admin@example.com', password: 'password' }]
+const initialAdmins = [{ email: 'admin@example.com', password: 'password' }]
 
 export default function LoginPage() {
   const router = useRouter()
   const { toast } = useToast()
   const [activeTab, setActiveTab] = useState('voter')
 
-  const [voters, setVoters] = useState(registeredVoters)
-  const [admins, setAdmins] = useState(registeredAdmins)
+  const [voters, setVoters] = useState(initialVoters)
+  const [admins, setAdmins] = useState(initialAdmins)
 
   // Login States
   const [voterId, setVoterId] = useState('')
