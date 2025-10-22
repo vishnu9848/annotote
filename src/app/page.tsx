@@ -24,6 +24,9 @@ export default function LoginPage() {
   const [registeredVoters, setRegisteredVoters] = useState([
     { voterId: 'voter', password: 'password', email: 'voter@example.com' },
   ])
+  const [registeredAdmins, setRegisteredAdmins] = useState([
+    { email: 'admin@example.com', password: 'password' },
+  ])
 
   // Login States
   const [voterId, setVoterId] = useState('')
@@ -31,12 +34,18 @@ export default function LoginPage() {
   const [adminEmail, setAdminEmail] = useState('')
   const [adminPassword, setAdminPassword] = useState('')
 
-  // Registration States
-  const [isRegistering, setIsRegistering] = useState(false)
+  // Voter Registration States
+  const [isRegisteringVoter, setIsRegisteringVoter] = useState(false)
   const [newVoterId, setNewVoterId] = useState('')
   const [newVoterEmail, setNewVoterEmail] = useState('')
   const [newVoterPassword, setNewVoterPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
+
+  // Admin Registration States
+  const [isRegisteringAdmin, setIsRegisteringAdmin] = useState(false)
+  const [newAdminEmail, setNewAdminEmail] = useState('')
+  const [newAdminPassword, setNewAdminPassword] = useState('')
+  const [confirmAdminPassword, setConfirmAdminPassword] = useState('')
 
   const handleVoterLogin = () => {
     if (!voterId || !voterPassword) {
@@ -62,27 +71,28 @@ export default function LoginPage() {
   }
 
   const handleAdminLogin = () => {
-    if (adminEmail && adminPassword) {
-      // Dummy validation for now
-      if (adminEmail === 'admin@example.com' && adminPassword === 'password') {
-        router.push('/admin/dashboard')
-      } else {
-        toast({
-          variant: 'destructive',
-          title: 'Login Failed',
-          description: 'Invalid email or password.',
-        })
-      }
-    } else {
+    if (!adminEmail || !adminPassword) {
       toast({
         variant: 'destructive',
         title: 'Login Failed',
         description: 'Please enter your Email and Password.',
       })
+      return
+    }
+    const admin = registeredAdmins.find((a) => a.email === adminEmail)
+
+    if (admin && admin.password === adminPassword) {
+      router.push('/admin/dashboard')
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'Login Failed',
+        description: 'Invalid email or password.',
+      })
     }
   }
 
-  const handleRegister = () => {
+  const handleVoterRegister = () => {
     if (
       !newVoterId ||
       !newVoterEmail ||
@@ -128,12 +138,56 @@ export default function LoginPage() {
       title: 'Registration Successful',
       description: 'You can now log in with your new credentials.',
     })
-    setIsRegistering(false)
+    setIsRegisteringVoter(false)
     // Clear registration form
     setNewVoterId('')
     setNewVoterEmail('')
     setNewVoterPassword('')
     setConfirmPassword('')
+  }
+
+  const handleAdminRegister = () => {
+    if (!newAdminEmail || !newAdminPassword || !confirmAdminPassword) {
+      toast({
+        variant: 'destructive',
+        title: 'Registration Failed',
+        description: 'Please fill out all fields.',
+      })
+      return
+    }
+    if (newAdminPassword !== confirmAdminPassword) {
+      toast({
+        variant: 'destructive',
+        title: 'Registration Failed',
+        description: 'Passwords do not match.',
+      })
+      return
+    }
+
+    if (registeredAdmins.find((a) => a.email === newAdminEmail)) {
+      toast({
+        variant: 'destructive',
+        title: 'Registration Failed',
+        description: 'This email is already registered.',
+      })
+      return
+    }
+
+    // Add new admin to our in-memory list
+    setRegisteredAdmins([
+      ...registeredAdmins,
+      { email: newAdminEmail, password: newAdminPassword },
+    ])
+
+    toast({
+      title: 'Admin Registration Successful',
+      description: 'You can now log in with your new admin credentials.',
+    })
+    setIsRegisteringAdmin(false)
+    // Clear registration form
+    setNewAdminEmail('')
+    setNewAdminPassword('')
+    setConfirmAdminPassword('')
   }
 
   return (
@@ -155,7 +209,7 @@ export default function LoginPage() {
           </TabsList>
           <TabsContent value="voter">
             <Card>
-              {isRegistering ? (
+              {isRegisteringVoter ? (
                 <>
                   <CardHeader>
                     <CardTitle>Create Voter Account</CardTitle>
@@ -204,14 +258,14 @@ export default function LoginPage() {
                     <Button
                       type="submit"
                       className="w-full"
-                      onClick={handleRegister}
+                      onClick={handleVoterRegister}
                     >
                       Create Account
                     </Button>
                     <Button
                       variant="link"
                       className="w-full"
-                      onClick={() => setIsRegistering(false)}
+                      onClick={() => setIsRegisteringVoter(false)}
                     >
                       Back to Login
                     </Button>
@@ -254,7 +308,7 @@ export default function LoginPage() {
                     <Button
                       variant="link"
                       className="mt-4 w-full"
-                      onClick={() => setIsRegistering(true)}
+                      onClick={() => setIsRegisteringVoter(true)}
                     >
                       Create a new account
                     </Button>
@@ -265,40 +319,107 @@ export default function LoginPage() {
           </TabsContent>
           <TabsContent value="admin">
             <Card>
-              <CardHeader>
-                <CardTitle>Administrator Sign In</CardTitle>
-                <CardDescription>
-                  Access the admin dashboard to manage elections.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="admin-email">Email</Label>
-                  <Input
-                    id="admin-email"
-                    type="email"
-                    placeholder="admin@example.com"
-                    value={adminEmail}
-                    onChange={(e) => setAdminEmail(e.target.value)}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="admin-password">Password</Label>
-                  <Input
-                    id="admin-password"
-                    type="password"
-                    value={adminPassword}
-                    onChange={(e) => setAdminPassword(e.target.value)}
-                  />
-                </div>
-                <Button
-                  type="submit"
-                  className="w-full"
-                  onClick={handleAdminLogin}
-                >
-                  Sign In as Admin
-                </Button>
-              </CardContent>
+              {isRegisteringAdmin ? (
+                <>
+                  <CardHeader>
+                    <CardTitle>Create Admin Account</CardTitle>
+                    <CardDescription>
+                      Enter your details to create a new admin account.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="new-admin-email">Email</Label>
+                      <Input
+                        id="new-admin-email"
+                        type="email"
+                        placeholder="admin@example.com"
+                        value={newAdminEmail}
+                        onChange={(e) => setNewAdminEmail(e.target.value)}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="new-admin-password">New Password</Label>
+                      <Input
+                        id="new-admin-password"
+                        type="password"
+                        value={newAdminPassword}
+                        onChange={(e) => setNewAdminPassword(e.target.value)}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="confirm-admin-password">
+                        Confirm Password
+                      </Label>
+                      <Input
+                        id="confirm-admin-password"
+                        type="password"
+                        value={confirmAdminPassword}
+                        onChange={(e) =>
+                          setConfirmAdminPassword(e.target.value)
+                        }
+                      />
+                    </div>
+                    <Button
+                      type="submit"
+                      className="w-full"
+                      onClick={handleAdminRegister}
+                    >
+                      Create Account
+                    </Button>
+                    <Button
+                      variant="link"
+                      className="w-full"
+                      onClick={() => setIsRegisteringAdmin(false)}
+                    >
+                      Back to Login
+                    </Button>
+                  </CardContent>
+                </>
+              ) : (
+                <>
+                  <CardHeader>
+                    <CardTitle>Administrator Sign In</CardTitle>
+                    <CardDescription>
+                      Access the admin dashboard to manage elections.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="admin-email">Email</Label>                      <Input
+                        id="admin-email"
+                        type="email"
+                        placeholder="admin@example.com"
+                        value={adminEmail}
+                        onChange={(e) => setAdminEmail(e.target.value)}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="admin-password">Password</Label>
+                      <Input
+                        id="admin-password"
+                        type="password"
+                        value={adminPassword}
+                        onChange={(e) => setAdminPassword(e.target.value)}
+                      />
+                    </div>
+                    <Button
+                      type="submit"
+                      className="w-full"
+                      onClick={handleAdminLogin}
+                    >
+                      Sign In as Admin
+                    </Button>
+                    <Button
+                      variant="link"
+                      className="mt-4 w-full"
+                      onClick={() => setIsRegisteringAdmin(true)}
+                    >
+                      Create a new account
+                    </Button>
+                  </CardContent>
+                </>
+              )}
             </Card>
           </TabsContent>
         </Tabs>
