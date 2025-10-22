@@ -20,6 +20,11 @@ export default function LoginPage() {
   const router = useRouter()
   const { toast } = useToast()
 
+  // State to store users in memory
+  const [registeredVoters, setRegisteredVoters] = useState([
+    { voterId: 'voter', password: 'password', email: 'voter@example.com' },
+  ])
+
   // Login States
   const [voterId, setVoterId] = useState('')
   const [voterPassword, setVoterPassword] = useState('')
@@ -34,22 +39,24 @@ export default function LoginPage() {
   const [confirmPassword, setConfirmPassword] = useState('')
 
   const handleVoterLogin = () => {
-    if (voterId && voterPassword) {
-      // Dummy validation for now
-      if (voterId === 'voter' && voterPassword === 'password') {
-        router.push('/voter/dashboard')
-      } else {
-        toast({
-          variant: 'destructive',
-          title: 'Login Failed',
-          description: 'Invalid Voter ID or Password.',
-        })
-      }
-    } else {
+    if (!voterId || !voterPassword) {
       toast({
         variant: 'destructive',
         title: 'Login Failed',
         description: 'Please enter your Voter ID and Password.',
+      })
+      return
+    }
+
+    const voter = registeredVoters.find((v) => v.voterId === voterId)
+
+    if (voter && voter.password === voterPassword) {
+      router.push('/voter/dashboard')
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'Login Failed',
+        description: 'Invalid Voter ID or Password.',
       })
     }
   }
@@ -97,13 +104,30 @@ export default function LoginPage() {
       })
       return
     }
-    // On successful registration (front-end only for now)
+
+    if (registeredVoters.find((v) => v.voterId === newVoterId)) {
+      toast({
+        variant: 'destructive',
+        title: 'Registration Failed',
+        description: 'This Voter ID is already taken.',
+      })
+      return
+    }
+
+    // Add new user to our in-memory list
+    setRegisteredVoters([
+      ...registeredVoters,
+      {
+        voterId: newVoterId,
+        password: newVoterPassword,
+        email: newVoterEmail,
+      },
+    ])
+
     toast({
       title: 'Registration Successful',
       description: 'You can now log in with your new credentials.',
     })
-    // Here you would typically send data to a backend.
-    // For now, we'll just switch back to the login view.
     setIsRegistering(false)
     // Clear registration form
     setNewVoterId('')
