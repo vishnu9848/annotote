@@ -11,10 +11,10 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { useToast } from '@/hooks/use-toast'
 import { ShieldCheck } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-import { useToast } from '@/hooks/use-toast'
 
 export default function LoginPage() {
   const router = useRouter()
@@ -125,8 +125,8 @@ export default function LoginPage() {
     }
 
     // Add new user to our in-memory list
-    setRegisteredVoters([
-      ...registeredVoters,
+    setRegisteredVoters((prev) => [
+      ...prev,
       {
         voterId: newVoterId,
         password: newVoterPassword,
@@ -174,8 +174,8 @@ export default function LoginPage() {
     }
 
     // Add new admin to our in-memory list
-    setRegisteredAdmins([
-      ...registeredAdmins,
+    setRegisteredAdmins((prev) => [
+      ...prev,
       { email: newAdminEmail, password: newAdminPassword },
     ])
 
@@ -386,7 +386,8 @@ export default function LoginPage() {
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div className="space-y-2">
-                      <Label htmlFor="admin-email">Email</Label>                      <Input
+                      <Label htmlFor="admin-email">Email</Label>
+                      <Input
                         id="admin-email"
                         type="email"
                         placeholder="admin@example.com"
