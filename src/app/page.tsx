@@ -15,20 +15,16 @@ import { useToast } from '@/hooks/use-toast'
 import { ShieldCheck } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-
-// In-memory user stores - initial data
-const initialVoters = [
-  { voterId: 'voter', password: 'password', email: 'voter@example.com' },
-]
-const initialAdmins = [{ email: 'admin@example.com', password: 'password' }]
+import { db } from '@/lib/in-memory-db'
 
 export default function LoginPage() {
   const router = useRouter()
   const { toast } = useToast()
   const [activeTab, setActiveTab] = useState('voter')
 
-  const [voters, setVoters] = useState(initialVoters)
-  const [admins, setAdmins] = useState(initialAdmins)
+  // Get users from the shared in-memory database
+  const voters = db.getVoters()
+  const admins = db.getAdmins()
 
   // Login States
   const [voterId, setVoterId] = useState('')
@@ -126,13 +122,12 @@ export default function LoginPage() {
       return
     }
 
-    // Add new user to our in-memory list
-    const newVoter = {
+    // Add new user to our in-memory store
+    db.addVoter({
       voterId: newVoterId,
       password: newVoterPassword,
       email: newVoterEmail,
-    }
-    setVoters([...voters, newVoter])
+    })
 
     toast({
       title: 'Registration Successful',
@@ -173,9 +168,8 @@ export default function LoginPage() {
       return
     }
 
-    // Add new admin to our in-memory list
-    const newAdmin = { email: newAdminEmail, password: newAdminPassword }
-    setAdmins([...admins, newAdmin])
+    // Add new admin to our in-memory store
+    db.addAdmin({ email: newAdminEmail, password: newAdminPassword })
 
     toast({
       title: 'Admin Registration Successful',
