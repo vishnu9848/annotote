@@ -27,6 +27,8 @@ export default function LoginPage() {
   const admins = db.getAdmins()
 
   // Login States
+  const [voterId, setVoterId] = useState('')
+  const [voterPassword, setVoterPassword] = useState('')
   const [adminEmail, setAdminEmail] = useState('')
   const [adminPassword, setAdminPassword] = useState('')
 
@@ -44,20 +46,24 @@ export default function LoginPage() {
   const [confirmAdminPassword, setConfirmAdminPassword] = useState('')
 
   const handleVoterLogin = () => {
-    // Simulate connecting a wallet and logging in the default voter
-    const voter = voters.find((v) => v.voterId === 'voter')
-    if (voter) {
+    if (!voterId || !voterPassword) {
+      toast({
+        variant: 'destructive',
+        title: 'Login Failed',
+        description: 'Please enter your Voter ID and Password.',
+      })
+      return
+    }
+    const voter = voters.find((v) => v.voterId === voterId)
+
+    if (voter && voter.password === voterPassword) {
       localStorage.setItem('voterId', voter.voterId)
       router.push('/voter/dashboard')
-      toast({
-        title: 'Wallet Connected',
-        description: 'You have successfully connected your wallet.',
-      })
     } else {
       toast({
         variant: 'destructive',
-        title: 'Connection Failed',
-        description: 'Default voter profile not found.',
+        title: 'Login Failed',
+        description: 'Invalid Voter ID or password.',
       })
     }
   }
@@ -265,25 +271,44 @@ export default function LoginPage() {
               ) : (
                 <>
                   <CardHeader>
-                    <CardTitle>Voter Authentication</CardTitle>
+                    <CardTitle>Voter Sign In</CardTitle>
                     <CardDescription>
-                      Connect your digital wallet to cast your vote securely on
-                      the blockchain.
+                      Enter your credentials to access the voting system.
                     </CardDescription>
                   </CardHeader>
-                  <CardContent className="space-y-4 pt-4">
+                  <CardContent className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="voter-id">Voter ID</Label>
+                      <Input
+                        id="voter-id"
+                        placeholder="Enter your Voter ID"
+                        value={voterId}
+                        onChange={(e) => setVoterId(e.target.value)}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="voter-password">Password</Label>
+                      <Input
+                        id="voter-password"
+                        type="password"
+                        value={voterPassword}
+                        onChange={(e) => setVoterPassword(e.target.value)}
+                      />
+                    </div>
                     <Button
+                      type="submit"
                       className="w-full"
-                      size="lg"
                       onClick={handleVoterLogin}
                     >
-                      <Wallet className="mr-2 h-5 w-5" />
-                      Connect Wallet
+                      Sign In as Voter
                     </Button>
-                    <p className="px-8 text-center text-sm text-muted-foreground">
-                      By connecting your wallet, you agree to our Terms of
-                      Service.
-                    </p>
+                    <Button
+                      variant="link"
+                      className="mt-4 w-full"
+                      onClick={() => setIsRegisteringVoter(true)}
+                    >
+                      Create a new account
+                    </Button>
                   </CardContent>
                 </>
               )}
@@ -400,3 +425,5 @@ export default function LoginPage() {
     </div>
   )
 }
+
+    
