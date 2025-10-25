@@ -190,10 +190,10 @@ export default function LoginPage() {
         <div className="mb-8 text-center">
           <ShieldCheck className="mx-auto h-12 w-12 text-primary" />
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Welcome to AnonVote
+            AnonVote
           </h1>
           <p className="mt-2 text-lg text-muted-foreground">
-            Secure and Anonymous Voting Platform
+            A Secure Voting System using Blockchain
           </p>
         </div>
         <Tabs

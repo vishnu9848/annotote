@@ -7,7 +7,7 @@ import { SidebarProvider } from '@/components/ui/sidebar'
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const metadata: Metadata = {
-  title: 'AnonVote - Secure Blockchain Voting',
+  title: 'AnonVote - Secure Voting on the Blockchain',
   description:
     'A decentralized voting platform for secure and anonymous elections using blockchain technology.',
   icons: [{ rel: 'icon', url: '/icon.svg' }],
