@@ -1,7 +1,7 @@
 // This is a simple in-memory "database" to store users during development.
 // In a real application, you would replace this with a proper database solution.
 
-type User = {
+export type User = {
   voterId: string
   email: string
   password?: string
